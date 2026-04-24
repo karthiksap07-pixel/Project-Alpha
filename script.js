@@ -1,5 +1,5 @@
-const LATITUDE = 22.3193; // Hong Kong
-const LONGITUDE = 114.1694;
+const LATITUDE = 22.3023; // Hong Kong Observatory
+const LONGITUDE = 114.1740;
 
 const weatherCodeMap = {
     0: { desc: 'Clear sky', icon: '☀️' },
@@ -51,7 +51,7 @@ function createCard(data, index) {
     const dateStr = formatDate(data.date);
     
     // Calculate an average for display if needed, or just show max
-    const tempMain = Math.round((data.maxTemp + data.minTemp) / 2);
+    const tempMain = ((data.maxTemp + data.minTemp) / 2).toFixed(1);
 
     return `
         <div class="card">
@@ -61,7 +61,7 @@ function createCard(data, index) {
             </div>
             <div class="weather-icon">${codeInfo.icon}</div>
             <div class="temp-main">${tempMain}°C</div>
-            <div class="temp-range">H: ${Math.round(data.maxTemp)}°C &nbsp; L: ${Math.round(data.minTemp)}°C</div>
+            <div class="temp-range">H: ${data.maxTemp.toFixed(1)}°C &nbsp; L: ${data.minTemp.toFixed(1)}°C</div>
             <div class="weather-desc">${codeInfo.desc}</div>
             <div class="details">
                 <div class="detail-item">
